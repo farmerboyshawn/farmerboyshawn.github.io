@@ -12,6 +12,18 @@ const ASSETS = [
   "./icons/icon-maskable-512.png"
 ];
 
+{
+  "name": "Guardians Farm Pay Tracker_iPhone",
+  "short_name": "Pay Tracker_iPhone",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
+
+
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
   self.skipWaiting();

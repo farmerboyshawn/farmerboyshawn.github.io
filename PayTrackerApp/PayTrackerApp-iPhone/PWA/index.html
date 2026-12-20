@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17203a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pay Tracker">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <title>Guardian's Farm Pay Tracker</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <img src="GuardiansFarmLogo.jpg" alt="Guardian's Farm" class="brand-logo">
+      <div>
+        <h1>Pay Tracker</h1>
+        <p id="todayLabel"></p>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-card" aria-label="Pay summary">
+        <div>
+          <span>Minutes</span>
+          <strong id="totalMinutes">0</strong>
+        </div>
+        <div>
+          <span>Hours</span>
+          <strong id="totalHours">0.00</strong>
+        </div>
+        <div>
+          <span>Pay</span>
+          <strong id="totalPay">$0.00</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Add shift</h2>
+          <button id="clearFormButton" class="text-button" type="button">Clear</button>
+        </div>
+        <form id="shiftForm">
+          <input id="shiftId" type="hidden">
+          <div class="field">
+            <label for="employee">Employee</label>
+            <select id="employee" required></select>
+          </div>
+          <div class="field">
+            <label for="payRate">Pay rate</label>
+            <div class="rate-wrap">
+              <span>$</span>
+              <input id="payRate" type="number" min="0" step="0.01" required>
+              <span>/ hr</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" required>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="startTime">Start</label>
+              <input id="startTime" type="time" required>
+            </div>
+            <div class="field">
+              <label for="endTime">End</label>
+              <input id="endTime" type="time" required>
+            </div>
+          </div>
+          <button class="primary-button" type="submit" id="submitButton">Add shift</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Shifts</h2>
+          <button id="exportButton" class="text-button" type="button">Export CSV</button>
+        </div>
+        <div id="shiftList" class="shift-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="App navigation">
+      <button class="nav-item active" type="button" data-action="top">
+        <span aria-hidden="true">◆</span>
+        <span>Tracker</span>
+      </button>
+      <button class="nav-item" type="button" data-action="add">
+        <span aria-hidden="true">＋</span>
+        <span>Add</span>
+      </button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
